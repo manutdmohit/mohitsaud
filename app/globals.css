@@ -325,3 +325,15 @@ h4 {
 .text-link:hover {
   text-decoration-thickness: 2px;
 }
+
+.home-section {
+  scroll-margin-top: 4rem;
+  margin-bottom: 7rem;
+}
+
+@media (min-width: 1024px) {
+  .home-section {
+    scroll-margin-top: 6rem;
+    margin-bottom: 9rem;
+  }
+}

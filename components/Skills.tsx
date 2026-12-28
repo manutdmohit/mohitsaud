@@ -9,33 +9,25 @@ const groups = [
 
 export default function Skills() {
   return (
-    <section id="skills" className="band">
-      <div className="wrap grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <h2 className="text-4xl sm:text-5xl">Skills</h2>
-          <p className="mt-4 text-muted-foreground leading-relaxed">The tools I reach for on most projects.</p>
-        </div>
-        <div className="lg:col-span-8">
-          <ul className="flex flex-wrap gap-3" aria-label="Core skills">
-            {core.map((skill) => (
-              <li
-                key={skill}
-                className="font-display text-2xl sm:text-3xl px-5 py-2 rounded-full border border-foreground/20"
-              >
-                {skill}
-              </li>
-            ))}
-          </ul>
-          <dl className="mt-12">
-            {groups.map((group) => (
-              <div key={group.name} className="grid gap-1 sm:grid-cols-[11rem_1fr] sm:gap-8 py-4 border-t border-border">
-                <dt className="font-medium">{group.name}</dt>
-                <dd className="text-muted-foreground leading-relaxed">{group.items}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </div>
+    <section id="skills" className="home-section" aria-labelledby="skills-title">
+      <h2 id="skills-title" className="text-3xl sm:text-4xl">
+        Skills
+      </h2>
+      <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Core skills">
+        {core.map((skill) => (
+          <li key={skill} className="font-display text-xl sm:text-2xl px-4 py-1.5 rounded-full border border-foreground/20">
+            {skill}
+          </li>
+        ))}
+      </ul>
+      <dl className="mt-10">
+        {groups.map((group) => (
+          <div key={group.name} className="grid gap-1 sm:grid-cols-8 sm:gap-6 py-4 border-t border-border">
+            <dt className="sm:col-span-2 font-medium">{group.name}</dt>
+            <dd className="sm:col-span-6 text-muted-foreground leading-relaxed">{group.items}</dd>
+          </div>
+        ))}
+      </dl>
     </section>
   );
 }

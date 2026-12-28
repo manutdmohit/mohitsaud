@@ -3,15 +3,14 @@ import { siteConfig } from '@/lib/site-data';
 
 export default function Contact() {
   return (
-    <section id="contact" className="band">
-      <div className="wrap">
-        <h2 className="text-4xl sm:text-6xl max-w-4xl leading-[1.02]">
+    <section id="contact" className="home-section" aria-labelledby="contact-title">
+        <h2 id="contact-title" className="text-4xl sm:text-5xl leading-[1.02]">
           Hiring a remote Next.js developer? Let&apos;s talk.
         </h2>
         <p className="mt-10">
           <Link
             href={`mailto:${siteConfig.email}`}
-            className="font-display text-[clamp(1.75rem,6vw,4.5rem)] leading-none tracking-[-0.03em] underline decoration-[hsl(var(--marigold))] decoration-[0.08em] underline-offset-[0.14em] hover:text-primary transition-colors break-all"
+            className="font-display text-[clamp(1.6rem,4.2vw,3rem)] leading-none tracking-[-0.03em] underline decoration-[hsl(var(--marigold))] decoration-[0.08em] underline-offset-[0.14em] hover:text-primary transition-colors break-all"
           >
             {siteConfig.email}
           </Link>
@@ -41,7 +40,6 @@ export default function Contact() {
             </Link>
           </li>
         </ul>
-      </div>
     </section>
   );
 }

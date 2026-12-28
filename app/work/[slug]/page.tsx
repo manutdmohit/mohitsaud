@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import Navbar from '@/components/Navbar';
 import { Placeholder, Screenshot } from '@/components/Work';
 import { caseStudies, getCaseStudy } from '@/lib/projects';
 import { siteConfig, siteUrl } from '@/lib/site-data';
@@ -40,6 +41,8 @@ export default async function CaseStudyPage({ params }: Props) {
   ];
 
   return (
+    <>
+    <Navbar />
     <article className="pt-32 sm:pt-40">
       <div className="wrap">
         <Link href="/#work" className="text-link">
@@ -135,5 +138,6 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
       </div>
     </article>
+    </>
   );
 }

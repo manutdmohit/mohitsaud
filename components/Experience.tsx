@@ -28,37 +28,38 @@ const training = [
 
 export default function Experience() {
   return (
-    <section id="experience" className="band">
-      <div className="wrap grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-4">
-          <h2 className="text-4xl sm:text-5xl">Experience</h2>
-          <p className="mt-4 text-muted-foreground leading-relaxed">
-            Five years on the web, from Node.js teams in Kathmandu to remote client work.
-          </p>
-        </div>
-        <div className="lg:col-span-8">
-          <ol>
-            {jobs.map((job) => (
-              <li key={job.period} className="grid gap-2 sm:grid-cols-[11rem_1fr] sm:gap-8 py-8 border-t border-border first:border-t-0 first:pt-0">
-                <p className="text-muted-foreground tabular-nums">{job.period}</p>
-                <div>
-                  <h3 className="text-xl">{job.title}</h3>
-                  <p className="text-muted-foreground">{job.company}</p>
-                  <p className="mt-3 measure leading-relaxed">{job.text}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <div className="mt-6 pt-8 border-t border-border grid gap-2 sm:grid-cols-[11rem_1fr] sm:gap-8">
-            <h3 className="text-xl">Training</h3>
-            <ul className="space-y-2 text-muted-foreground leading-relaxed">
-              {training.map((line) => (
-                <li key={line}>{line}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
+    <section id="experience" className="home-section" aria-labelledby="experience-title">
+      <h2 id="experience-title" className="text-3xl sm:text-4xl">
+        Experience
+      </h2>
+      <ol className="group/list mt-10 space-y-2">
+        {jobs.map((job) => (
+          <li
+            key={job.period}
+            className="grid gap-1 rounded-2xl p-4 -mx-4 sm:grid-cols-8 sm:gap-6 transition-[opacity,background-color] duration-200 hover:bg-muted/60 lg:group-hover/list:opacity-55 lg:hover:opacity-100! motion-reduce:transition-none"
+          >
+            <p className="sm:col-span-2 pt-1 text-sm text-muted-foreground tabular-nums">{job.period}</p>
+            <div className="sm:col-span-6">
+              <h3 className="text-lg leading-snug">{job.title}</h3>
+              <p className="text-muted-foreground">{job.company}</p>
+              <p className="mt-2 leading-relaxed">{job.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div className="mt-10 grid gap-2 sm:grid-cols-8 sm:gap-6">
+        <h3 className="sm:col-span-2 text-lg">Training</h3>
+        <ul className="sm:col-span-6 space-y-2 text-muted-foreground leading-relaxed">
+          {training.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
       </div>
+      <p className="mt-10">
+        <a href="/Mohit_Saud_Resume.pdf" download className="text-link font-medium">
+          Download my full CV
+        </a>
+      </p>
     </section>
   );
 }
