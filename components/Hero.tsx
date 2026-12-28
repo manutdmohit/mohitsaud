@@ -8,7 +8,7 @@ import { siteConfig } from '@/lib/site-data';
 import { staggerContainer, staggerItem } from '@/lib/motion';
 
 const highlights = [
-  '4+ years experience',
+  '5+ years experience',
   'Node.js · Next.js · MongoDB',
   'REST APIs & payments',
 ];
@@ -48,7 +48,7 @@ function HeroContent({ motionEnabled = false }: { motionEnabled?: boolean }) {
     <>
       <Wrapper {...itemProps} className="flex items-center gap-2 mb-6 sm:mb-8">
         <span className="status-dot h-2 w-2 rounded-full bg-primary shrink-0" aria-hidden />
-        <span className="text-sm text-muted-foreground">Available for freelance & full-time</span>
+        <span className="text-sm text-muted-foreground">Open to remote roles and freelance work</span>
       </Wrapper>
 
       <Wrapper {...itemProps}>

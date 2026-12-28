@@ -33,9 +33,9 @@ const featuredProjects = [
   },
   {
     title: 'Secure Pal.',
-    subtitle: 'Consultancy website',
+    subtitle: 'IT services website',
     description:
-      'Modern consultancy site built with Next.js and Tailwind CSS, optimized for SEO and performance.',
+      'Website for an Australian IT services company, built with Next.js and Tailwind CSS and optimized for SEO and performance.',
     liveUrl: 'https://www.securepal.com.au',
     tags: ['Next.js', 'Tailwind CSS', 'SEO'],
   },
@@ -56,7 +56,7 @@ const additionalProjects = [
   { title: 'Karna Shahi Portfolio', liveUrl: 'https://www.karnashahi.com' },
   { title: 'Volunteers Without Frontiers', liveUrl: 'https://www.vwf.vercel.app' },
   { title: 'Support Education Consultancy', liveUrl: 'https://www.supporteduconsultancy.edu.np' },
-  { title: 'Bhagirathi Abroad Study', liveUrl: 'https://www.bhagirathiabroadstudy.com' },
+  { title: 'Bhagirathi Abroad Study', liveUrl: 'https://bhagirathiabroadstudy.com.np' },
 ];
 
 export default function Projects() {
@@ -67,7 +67,7 @@ export default function Projects() {
           <SectionHeader
             number="03 — Projects"
             title="Selected work"
-            description="Production applications and client websites shipped across hospitality, fintech, consultancy, and education."
+            description="Production applications and client websites shipped across hospitality, fintech, legal, education, and disability services."
           />
         </FadeIn>
 
@@ -136,7 +136,7 @@ export default function Projects() {
         </div>
 
         <p className="mt-10 text-sm text-muted-foreground">
-          More on{' '}
+          130+ public repositories, including a MERN e-commerce store, a MERN authentication app, and a Jobs REST API documented with Swagger. More on{' '}
           <Link
             href={siteConfig.github}
             target="_blank"

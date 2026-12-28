@@ -22,6 +22,8 @@ export function StructuredData() {
       'React',
       'TypeScript',
       'MongoDB',
+      'Express.js',
+      'MERN Stack',
       'REST APIs',
       'Web Development',
     ],

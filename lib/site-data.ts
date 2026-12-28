@@ -14,7 +14,7 @@ export const siteConfig = {
   resume: '/Mohit_Saud_Resume.pdf',
   ogImage: '/og-image.jpg',
   summary:
-    'Results-driven full-stack developer with 4+ years of experience building production-ready web applications using Node.js, Next.js, and MongoDB. I design scalable REST APIs, authentication systems, admin dashboards, and payment integrations.',
+    'Full-stack developer with 5+ years of experience building production web applications with Next.js, React, Node.js, Express, and MongoDB. I have worked remotely with clients in Australia and Nepal since 2023, building REST APIs, authentication, admin dashboards, and payment integrations. Open to remote Next.js and MERN stack roles.',
   keywords: [
     'Mohit Saud',
     'Full-Stack Developer',
@@ -23,6 +23,8 @@ export const siteConfig = {
     'React Developer',
     'TypeScript Developer',
     'MongoDB Developer',
+    'MERN Stack Developer',
+    'Remote Next.js Developer',
     'Web Developer Nepal',
     'Freelance Developer Nepal',
     'REST API Developer',

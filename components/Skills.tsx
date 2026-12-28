@@ -10,19 +10,23 @@ const skillGroups = [
   },
   {
     title: 'Frontend',
-    items: ['React', 'Next.js', 'Tailwind CSS', 'Bootstrap', 'HTML5', 'CSS3', 'Shadcn'],
+    items: ['Next.js (App Router, Server Components)', 'React', 'Tailwind CSS', 'Shadcn UI', 'Bootstrap', 'HTML5', 'CSS3'],
   },
   {
     title: 'Backend',
-    items: ['Node.js', 'Express.js', 'Nest.js', 'REST APIs', 'JWT Authentication'],
+    items: ['Node.js', 'Express.js', 'NestJS (basic)', 'REST API design', 'API docs (Swagger, Postman)', 'JWT Authentication', 'Role-based access control'],
   },
   {
     title: 'Databases',
     items: ['MongoDB', 'MySQL'],
   },
   {
+    title: 'Integrations',
+    items: ['Stripe', 'Khalti', 'SendGrid', 'Resend', 'Nodemailer', 'Cloudinary', 'Telegram Bot API'],
+  },
+  {
     title: 'Tools & platforms',
-    items: ['Git', 'GitHub', 'Vercel', 'Stripe', 'Khalti', 'SendGrid', 'Telegram API', 'AWS (working knowledge)'],
+    items: ['Git', 'GitHub', 'Vercel', 'Sentry', 'AWS (basic)', 'SEO', 'Core Web Vitals'],
   },
 ];
 

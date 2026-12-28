@@ -7,9 +7,10 @@ import { GraduationCap, MapPin, Mail, Phone } from 'lucide-react';
 
 const coreTech = [
   'Next.js',
-  'Node.js',
-  'TypeScript',
   'React',
+  'Node.js',
+  'Express',
+  'TypeScript',
   'MongoDB',
   'MySQL',
   'Stripe',
@@ -36,7 +37,7 @@ export default function About() {
               software with the same emphasis on reliability, clarity, and systems thinking.
             </p>
             <p>
-              As a freelance software engineer, I&apos;ve built booking platforms, admin
+              As a freelance full-stack developer, I&apos;ve built booking platforms, admin
               dashboards, payment flows, and client websites end to end. Previously at
               Prabidhi Labs and Nikolavinci, I focused on Node.js development and technical
               writing.
