@@ -15,7 +15,6 @@ export type CaseStudy = {
   problem: string;
   built: string[];
   hardPart: string;
-  result: string;
   extraShots: string[];
 };
 
@@ -44,7 +43,6 @@ export const caseStudies: CaseStudy[] = [
       'A Telegram alert for every transaction',
     ],
     hardPart: '[One tricky problem you solved, and how.]',
-    result: '[A real number, for example orders handled each month.]',
     extraShots: ['Admin panel', 'Checkout or order screen'],
   },
   {
@@ -69,7 +67,6 @@ export const caseStudies: CaseStudy[] = [
       '[What else you built, for example the enquiry form or the Nepali page]',
     ],
     hardPart: '[One tricky problem you solved, and how.]',
-    result: '[A real number, for example a Lighthouse score or monthly enquiries.]',
     extraShots: ['A service page', 'Another page you built'],
   },
   {
@@ -94,7 +91,6 @@ export const caseStudies: CaseStudy[] = [
       '[What else you built, for example the service or pricing pages]',
     ],
     hardPart: '[One tricky problem you solved, and how.]',
-    result: '[A real number, for example page speed or leads each month.]',
     extraShots: ['A service page', 'Another page you built'],
   },
 ];

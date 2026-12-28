@@ -101,15 +101,6 @@ export default async function CaseStudyPage({ params }: Props) {
 
       <div className="band">
         <div className="wrap">
-          <h2 className="text-2xl">The result</h2>
-          <p className="mt-4 font-display text-3xl sm:text-5xl leading-tight tracking-tight max-w-4xl">
-            <Placeholder text={study.result} />
-          </p>
-        </div>
-      </div>
-
-      <div className="band">
-        <div className="wrap">
           <h2 className="text-2xl">Inside the project</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             {study.extraShots.map((label) => (

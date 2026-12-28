@@ -36,7 +36,7 @@ export default function Work() {
         Selected work
       </h2>
       <p className="mt-3 text-muted-foreground leading-relaxed">
-        Client projects, each with a short write-up of the problem, what I built and the result.
+        Client projects, each with a short write-up of the problem and what I built.
       </p>
 
       <ol className="group/list mt-10 space-y-4">
@@ -67,10 +67,6 @@ export default function Work() {
               </h3>
               <p className="mt-1 text-sm text-muted-foreground">{study.client}</p>
               <p className="mt-3 leading-relaxed">{study.summary}</p>
-              <p className="mt-3 text-sm leading-relaxed">
-                <span className="font-medium">Result: </span>
-                <Placeholder text={study.result} />
-              </p>
               <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Built with">
                 {study.stack.map((tech) => (
                   <li key={tech} className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">

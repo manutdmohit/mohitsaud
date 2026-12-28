@@ -15,9 +15,6 @@ export default function Contact() {
             {siteConfig.email}
           </Link>
         </p>
-        <p className="mt-8 measure text-lg text-muted-foreground leading-relaxed">
-          <span className="todo">[How fast you reply, and which time zones you can work in]</span>
-        </p>
         <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-lg">
           <li>
             <Link href={`https://wa.me/${siteConfig.whatsapp}`} target="_blank" rel="noopener noreferrer" className="text-link">
