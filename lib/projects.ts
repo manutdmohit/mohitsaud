@@ -16,10 +16,10 @@ export const caseStudies: CaseStudy[] = [
     slug: 'gundri',
     name: 'Gundri',
     kind: 'Booking platform',
-    client: 'Hotel booking platform',
+    client: 'Hotel booking system, my first project',
     summary:
-      'A full-stack booking platform with Stripe and Khalti payments, an admin dashboard and a search-friendly production setup.',
-    stack: ['Next.js', 'Node.js', 'MongoDB', 'Stripe', 'Khalti'],
+      'A hotel booking system with booking and order flows, Stripe, eSewa and Khalti payments, Google, Facebook and Apple sign-in, and an admin dashboard.',
+    stack: ['Next.js', 'Node.js', 'MongoDB', 'Stripe', 'eSewa', 'Khalti', 'Social sign-in'],
   },
   {
     slug: 'topup-ghar',
