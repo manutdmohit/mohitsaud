@@ -1,5 +1,4 @@
-// Case study content. Text in [square brackets] is a placeholder that
-// Mohit still needs to fill in; the pages show it highlighted.
+// Featured client projects shown as cards on the home page.
 
 export type CaseStudy = {
   slug: string;
@@ -9,13 +8,7 @@ export type CaseStudy = {
   summary: string;
   liveUrl: string;
   image: { src: string; alt: string };
-  role: string;
-  year: string;
   stack: string[];
-  problem: string;
-  built: string[];
-  hardPart: string;
-  extraShots: string[];
 };
 
 export const caseStudies: CaseStudy[] = [
@@ -31,19 +24,7 @@ export const caseStudies: CaseStudy[] = [
       src: '/work/topup-ghar.jpg',
       alt: 'TopUp Ghar home page with a search bar for games and gaming services',
     },
-    role: 'Full-stack developer',
-    year: '[YEAR]',
     stack: ['Next.js', 'Node.js', 'MongoDB', 'REST APIs', 'Telegram Bot API'],
-    problem:
-      '[Two sentences on what the shop needed before you built it, for example how orders were handled before.]',
-    built: [
-      'A product catalogue with search and categories',
-      'REST APIs on Node.js with a MongoDB data layer',
-      'An admin panel for products and orders',
-      'A Telegram alert for every transaction',
-    ],
-    hardPart: '[One tricky problem you solved, and how.]',
-    extraShots: ['Admin panel', 'Checkout or order screen'],
   },
   {
     slug: 'proficient-legal',
@@ -57,17 +38,12 @@ export const caseStudies: CaseStudy[] = [
       src: '/work/proficient-legal.jpg',
       alt: 'Proficient Legal home page over a photo of Sydney Harbour at dusk',
     },
-    role: 'Full-stack developer',
-    year: '[YEAR]',
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'SEO'],
-    problem: '[Two sentences on what the firm needed from its website.]',
     built: [
       'The whole site in Next.js and TypeScript',
       'Search-friendly pages and metadata',
       '[What else you built, for example the enquiry form or the Nepali page]',
     ],
-    hardPart: '[One tricky problem you solved, and how.]',
-    extraShots: ['A service page', 'Another page you built'],
   },
   {
     slug: 'secure-pal',
@@ -81,17 +57,12 @@ export const caseStudies: CaseStudy[] = [
       src: '/work/secure-pal.jpg',
       alt: 'SecurePal home page with the headline IT that works. Security that matters.',
     },
-    role: 'Full-stack developer',
-    year: '[YEAR]',
     stack: ['Next.js', 'Tailwind CSS', 'SEO'],
-    problem: '[Two sentences on what the company needed from its website.]',
     built: [
       'The whole site in Next.js and Tailwind CSS',
       'Performance and SEO work',
       '[What else you built, for example the service or pricing pages]',
     ],
-    hardPart: '[One tricky problem you solved, and how.]',
-    extraShots: ['A service page', 'Another page you built'],
   },
 ];
 
@@ -105,12 +76,3 @@ export const moreWork = [
   { name: 'Karna Shahi', url: 'https://www.karnashahi.com' },
   { name: 'Volunteers Without Frontiers', url: 'https://www.vwf.vercel.app' },
 ];
-
-export function getCaseStudy(slug: string) {
-  return caseStudies.find((study) => study.slug === slug);
-}
-
-// Shows [placeholder] text with a highlight so it is easy to spot.
-export function isPlaceholder(text: string) {
-  return text.startsWith('[') && text.endsWith(']');
-}

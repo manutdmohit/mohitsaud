@@ -46,10 +46,10 @@ export default async function GitHubActivity() {
 
   return (
     <figure className="mt-10">
-      <div className="overflow-x-auto pb-2">
+      <div>
         <div
-          className="grid grid-flow-col gap-[3px] w-max"
-          style={{ gridTemplateRows: 'repeat(7, 10px)' }}
+          className="grid grid-flow-col gap-[2px] sm:gap-[3px] w-full"
+          style={{ gridTemplateRows: 'repeat(7, auto)', gridTemplateColumns: `repeat(${weeks.length}, minmax(0, 1fr))` }}
           role="img"
           aria-label={`${data.total} GitHub contributions in the last year`}
         >
@@ -59,7 +59,7 @@ export default async function GitHubActivity() {
               return (
                 <span
                   key={`${wi}-${di}`}
-                  className={`cell-in h-[10px] w-[10px] rounded-[2px] ${day ? levelClass[Math.min(day.level, 4)] : 'bg-transparent'}`}
+                  className={`cell-in aspect-square w-full rounded-[2px] ${day ? levelClass[Math.min(day.level, 4)] : 'bg-transparent'}`}
                   style={{ animationDelay: `${0.4 + wi * 0.012}s` }}
                   title={day ? `${day.count} on ${day.date}` : undefined}
                 />

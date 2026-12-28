@@ -35,9 +35,9 @@ export default function CommandPalette() {
       { label: 'Skills', hint: 'Section', run: go('skills') },
       { label: 'Contact', hint: 'Section', run: go('contact') },
       ...caseStudies.map((study) => ({
-        label: `${study.name} case study`,
-        hint: 'Project',
-        run: () => router.push(`/work/${study.slug}`),
+        label: `Open ${study.name}`,
+        hint: 'Live site',
+        run: () => window.open(study.liveUrl, '_blank', 'noopener'),
       })),
       {
         label: 'Copy email address',

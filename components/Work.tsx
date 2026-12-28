@@ -1,33 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
-import { caseStudies, isPlaceholder, moreWork } from '@/lib/projects';
+import { caseStudies, moreWork } from '@/lib/projects';
 import { siteConfig } from '@/lib/site-data';
-
-export function Placeholder({ text }: { text: string }) {
-  return isPlaceholder(text) ? <span className="todo">{text}</span> : <>{text}</>;
-}
-
-export function Screenshot({ src, alt, priority = false }: { src: string; alt: string; priority?: boolean }) {
-  return (
-    <div className="shot">
-      <div className="shot-bar" aria-hidden>
-        <span />
-        <span />
-        <span />
-      </div>
-      <Image
-        src={src}
-        alt={alt}
-        width={1440}
-        height={813}
-        priority={priority}
-        sizes="(min-width: 1024px) 900px, 100vw"
-        className="block h-auto w-full"
-      />
-    </div>
-  );
-}
 
 export default function Work() {
   return (
@@ -36,7 +11,7 @@ export default function Work() {
         Selected work
       </h2>
       <p className="mt-3 text-muted-foreground leading-relaxed">
-        Client projects, each with a short write-up of the problem and what I built.
+        A few client projects I built end to end. Each card opens the live site.
       </p>
 
       <ol className="group/list mt-10 space-y-4">
@@ -58,7 +33,9 @@ export default function Work() {
             <div className="sm:col-span-5 sm:order-2 order-1">
               <h3 className="text-xl leading-snug">
                 <Link
-                  href={`/work/${study.slug}`}
+                  href={study.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-baseline gap-1 after:absolute after:inset-0 after:rounded-2xl after:content-['']"
                 >
                   {study.name}

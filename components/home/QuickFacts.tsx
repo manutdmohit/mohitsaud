@@ -88,10 +88,10 @@ export default function QuickFacts() {
           WhatsApp {siteConfig.phone}
         </a>
       </li>
-      <li className={`${row} justify-between`}>
+      <li className={`${row} justify-between sm:col-span-2 sm:order-last`}>
         <span className="flex items-center gap-3 min-w-0">
           <Mail className={icon} aria-hidden />
-          <a href={`mailto:${siteConfig.email}`} className="truncate hover:text-primary transition-colors">
+          <a href={`mailto:${siteConfig.email}`} className="break-all hover:text-primary transition-colors">
             {siteConfig.email}
           </a>
         </span>
