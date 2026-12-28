@@ -59,7 +59,8 @@ export default async function GitHubActivity() {
               return (
                 <span
                   key={`${wi}-${di}`}
-                  className={`h-[10px] w-[10px] rounded-[2px] ${day ? levelClass[Math.min(day.level, 4)] : 'bg-transparent'}`}
+                  className={`cell-in h-[10px] w-[10px] rounded-[2px] ${day ? levelClass[Math.min(day.level, 4)] : 'bg-transparent'}`}
+                  style={{ animationDelay: `${0.4 + wi * 0.012}s` }}
                   title={day ? `${day.count} on ${day.date}` : undefined}
                 />
               );

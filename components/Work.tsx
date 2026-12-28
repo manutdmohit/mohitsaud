@@ -43,16 +43,16 @@ export default function Work() {
         {caseStudies.map((study) => (
           <li
             key={study.slug}
-            className="relative grid gap-5 rounded-2xl p-4 -mx-4 sm:grid-cols-8 sm:gap-6 transition-[opacity,background-color] duration-200 hover:bg-muted/60 lg:group-hover/list:opacity-55 lg:hover:opacity-100! motion-reduce:transition-none"
+            className="group/row relative grid gap-5 rounded-2xl p-4 -mx-4 sm:grid-cols-8 sm:gap-6 transition-[opacity,background-color] duration-200 hover:bg-muted/60 lg:group-hover/list:opacity-55 lg:hover:opacity-100! motion-reduce:transition-none"
           >
-            <div className="sm:col-span-3 sm:order-1 order-2">
+            <div className="sm:col-span-3 sm:order-1 order-2 overflow-hidden rounded-lg border border-border">
               <Image
                 src={study.image.src}
                 alt=""
                 width={1440}
                 height={813}
                 sizes="(min-width: 640px) 240px, 100vw"
-                className="h-auto w-full rounded-lg border border-border"
+                className="h-auto w-full transition-transform duration-500 ease-out group-hover/row:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/row:scale-100"
               />
             </div>
             <div className="sm:col-span-5 sm:order-2 order-1">
@@ -62,7 +62,7 @@ export default function Work() {
                   className="inline-flex items-baseline gap-1 after:absolute after:inset-0 after:rounded-2xl after:content-['']"
                 >
                   {study.name}
-                  <ArrowUpRight className="h-4 w-4 shrink-0 translate-y-0.5" aria-hidden />
+                  <ArrowUpRight className="h-4 w-4 shrink-0 translate-y-0.5 transition-transform duration-200 group-hover/row:-translate-y-0 group-hover/row:translate-x-1 motion-reduce:transition-none" aria-hidden />
                 </Link>
               </h3>
               <p className="mt-1 text-sm text-muted-foreground">{study.client}</p>
@@ -87,7 +87,7 @@ export default function Work() {
               href={site.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-12 items-center justify-between gap-4 py-2 hover:text-primary transition-colors"
+              className="flex min-h-12 items-center justify-between gap-4 py-2 hover:text-primary hover:pl-2 transition-all duration-200 motion-reduce:transition-none"
             >
               <span>{site.name}</span>
               <span className="text-sm text-muted-foreground truncate">

@@ -1,29 +1,44 @@
 'use client';
 
 import Link from 'next/link';
+import { motion, useReducedMotion } from 'framer-motion';
+import { easeOut } from '@/lib/motion';
 import { Github, Linkedin, Mail, Search } from 'lucide-react';
 import { siteConfig } from '@/lib/site-data';
 import { openCommandPalette } from '@/components/CommandPalette';
 
 export default function Sidebar() {
+  const reduceMotion = useReducedMotion();
+  const enter = (delay: number) =>
+    reduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 20 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.7, delay, ease: easeOut },
+        };
+
   return (
     <aside className="lg:sticky lg:top-24 lg:self-start lg:w-[40%] lg:pb-16">
       <div>
-        <p className="inline-flex items-center gap-2.5 text-sm font-medium">
-          <span className="h-2.5 w-2.5 rounded-sm bg-[hsl(var(--marigold))]" aria-hidden />
+        <motion.p {...enter(0)} className="inline-flex items-center gap-2.5 text-sm font-medium">
+          <span className="relative flex h-2.5 w-2.5" aria-hidden>
+            <span className="absolute inset-0 rounded-sm bg-[hsl(var(--marigold))] animate-ping opacity-60 motion-reduce:animate-none" />
+            <span className="relative h-2.5 w-2.5 rounded-sm bg-[hsl(var(--marigold))]" />
+          </span>
           Open to remote Next.js and MERN stack roles
-        </p>
-        <h1 className="mt-5 font-display font-bold text-[clamp(3rem,5.5vw,4.75rem)] leading-[0.92] tracking-[-0.05em]">
+        </motion.p>
+        <motion.h1 {...enter(0.08)} className="mt-5 font-display font-bold text-[clamp(3rem,5.5vw,4.75rem)] leading-[0.92] tracking-[-0.05em]">
           <Link href="/">{siteConfig.name}</Link>
-        </h1>
-        <p className="mt-4 text-xl font-medium">Full-stack developer, Next.js and Node.js</p>
-        <p className="mt-4 max-w-sm text-lg leading-relaxed text-muted-foreground">
+        </motion.h1>
+        <motion.p {...enter(0.16)} className="mt-4 text-xl font-medium">Full-stack developer, Next.js and Node.js</motion.p>
+        <motion.p {...enter(0.22)} className="mt-4 max-w-sm text-lg leading-relaxed text-muted-foreground">
           I build booking flows, payments, dashboards and fast websites for teams in Australia and
           Nepal.
-        </p>
+        </motion.p>
       </div>
 
-      <div className="mt-8 flex flex-wrap items-center gap-2">
+      <motion.div {...enter(0.3)} className="mt-8 flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={openCommandPalette}
@@ -38,7 +53,7 @@ export default function Sidebar() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="GitHub"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:text-foreground transition-colors"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:-translate-y-0.5 transition motion-reduce:transform-none"
         >
           <Github className="h-5 w-5" />
         </Link>
@@ -47,18 +62,18 @@ export default function Sidebar() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:text-foreground transition-colors"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:-translate-y-0.5 transition motion-reduce:transform-none"
         >
           <Linkedin className="h-5 w-5" />
         </Link>
         <Link
           href={`mailto:${siteConfig.email}`}
           aria-label="Email"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:text-foreground transition-colors"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted-foreground hover:text-foreground hover:-translate-y-0.5 transition motion-reduce:transform-none"
         >
           <Mail className="h-5 w-5" />
         </Link>
-      </div>
+      </motion.div>
     </aside>
   );
 }

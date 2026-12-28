@@ -4,6 +4,7 @@ import Experience from '@/components/Experience';
 import About from '@/components/home/About';
 import Sidebar from '@/components/home/Sidebar';
 import Skills from '@/components/Skills';
+import Reveal from '@/components/Reveal';
 import Work from '@/components/Work';
 import { siteConfig, siteUrl } from '@/lib/site-data';
 
@@ -25,11 +26,21 @@ export default function Home() {
     <div className="wrap pt-28 sm:pt-32 lg:flex lg:items-start lg:justify-between lg:gap-16">
       <Sidebar />
       <div className="pt-20 lg:w-[56%] lg:pt-0">
-        <About />
-        <Work />
-        <Experience />
-        <Skills />
-        <Contact />
+        <Reveal delay={0.35}>
+          <About />
+        </Reveal>
+        <Reveal>
+          <Work />
+        </Reveal>
+        <Reveal>
+          <Experience />
+        </Reveal>
+        <Reveal>
+          <Skills />
+        </Reveal>
+        <Reveal>
+          <Contact />
+        </Reveal>
       </div>
     </div>
   );

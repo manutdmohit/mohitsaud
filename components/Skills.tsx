@@ -15,7 +15,7 @@ export default function Skills() {
       </h2>
       <ul className="mt-8 flex flex-wrap gap-2.5" aria-label="Core skills">
         {core.map((skill) => (
-          <li key={skill} className="font-display text-xl sm:text-2xl px-4 py-1.5 rounded-full border border-foreground/20">
+          <li key={skill} className="font-display text-xl sm:text-2xl px-4 py-1.5 rounded-full border border-foreground/20 transition duration-200 hover:-translate-y-1 hover:border-primary hover:text-primary motion-reduce:transform-none">
             {skill}
           </li>
         ))}
