@@ -4,6 +4,7 @@ import './globals.css';
 
 import { Toaster } from '@/components/ui/sonner';
 import CommandPalette from '@/components/CommandPalette';
+import Navbar from '@/components/Navbar';
 import { ThemeProvider } from '@/components/theme-provider';
 import Footer from '@/components/Footer';
 import { StructuredData } from '@/components/structured-data';
@@ -31,6 +32,7 @@ export default function RootLayout({
       <body className={`${bodyFont.variable} ${displayFont.variable} antialiased`}>
         <StructuredData />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <Navbar />
           <main className="relative z-0">{children}</main>
           <Footer />
           <CommandPalette />

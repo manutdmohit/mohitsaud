@@ -33,6 +33,7 @@ export const siteConfig = {
 };
 
 export const navItems = [
+  { name: 'About', href: '/#about' },
   { name: 'Work', href: '/#work' },
   { name: 'Experience', href: '/#experience' },
   { name: 'Skills', href: '/#skills' },

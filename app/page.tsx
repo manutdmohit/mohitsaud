@@ -22,9 +22,9 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="mx-auto max-w-[76rem] px-6 sm:px-10 lg:px-16 pt-16 lg:pt-0 lg:flex lg:justify-between lg:gap-16">
+    <div className="wrap pt-28 sm:pt-32 lg:flex lg:items-start lg:justify-between lg:gap-16">
       <Sidebar />
-      <div className="pt-20 lg:w-[52%] lg:py-24">
+      <div className="pt-20 lg:w-[56%] lg:pt-0">
         <About />
         <Work />
         <Experience />

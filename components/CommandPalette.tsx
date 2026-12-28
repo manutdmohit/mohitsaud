@@ -8,6 +8,10 @@ import { siteConfig } from '@/lib/site-data';
 
 type Command = { label: string; hint: string; run: () => void };
 
+export function openCommandPalette() {
+  window.dispatchEvent(new Event('open-command-palette'));
+}
+
 export default function CommandPalette() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');

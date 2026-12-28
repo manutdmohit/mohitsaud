@@ -7,7 +7,8 @@ import { ModeToggle } from '@/components/mode-toggle';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { navItems, siteConfig } from '@/lib/site-data';
-import { Download } from 'lucide-react';
+import { Download, Search } from 'lucide-react';
+import { openCommandPalette } from '@/components/CommandPalette';
 
 export default function Navbar() {
   const menuId = useId();
@@ -62,7 +63,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.matchMedia('(min-width: 768px)').matches) closeMenu();
+      if (window.matchMedia('(min-width: 1024px)').matches) closeMenu();
     };
 
     window.addEventListener('resize', handleResize);
@@ -77,7 +78,7 @@ export default function Navbar() {
   const mobileMenu =
     mounted && isOpen
       ? createPortal(
-          <div className="fixed inset-0 z-[100] md:hidden" role="presentation">
+          <div className="fixed inset-0 z-[100] lg:hidden" role="presentation">
             <button
               type="button"
               className="absolute inset-0 bg-background/80 backdrop-blur-sm"
@@ -188,7 +189,7 @@ export default function Navbar() {
               {siteConfig.name}
             </Link>
 
-            <nav className="hidden md:flex items-center gap-8" aria-label="Main">
+            <nav className="hidden lg:flex items-center gap-8" aria-label="Main">
               {navItems.map((item) => {
                 const id = item.href.split('#')[1];
                 return (
@@ -215,13 +216,22 @@ export default function Navbar() {
                   Resume
                 </Button>
               </Link>
+              <button
+                type="button"
+                onClick={openCommandPalette}
+                className="hidden lg:inline-flex h-9 items-center gap-2 rounded-full border border-border px-3 text-sm text-muted-foreground hover:text-foreground hover:border-foreground/40 transition-colors"
+              >
+                <Search className="h-4 w-4" aria-hidden />
+                Jump to
+                <kbd className="rounded border border-border px-1.5 text-xs font-sans">Ctrl K</kbd>
+              </button>
               <ModeToggle />
 
               <Button
                 type="button"
                 variant="outline"
                 size="icon"
-                className="md:hidden h-10 w-10 shrink-0"
+                className="lg:hidden h-10 w-10 shrink-0"
                 onClick={toggleMenu}
                 aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
                 aria-expanded={isOpen}
