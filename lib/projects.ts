@@ -39,11 +39,6 @@ export const caseStudies: CaseStudy[] = [
       alt: 'Proficient Legal home page over a photo of Sydney Harbour at dusk',
     },
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'SEO'],
-    built: [
-      'The whole site in Next.js and TypeScript',
-      'Search-friendly pages and metadata',
-      '[What else you built, for example the enquiry form or the Nepali page]',
-    ],
   },
   {
     slug: 'secure-pal',
@@ -58,11 +53,6 @@ export const caseStudies: CaseStudy[] = [
       alt: 'SecurePal home page with the headline IT that works. Security that matters.',
     },
     stack: ['Next.js', 'Tailwind CSS', 'SEO'],
-    built: [
-      'The whole site in Next.js and Tailwind CSS',
-      'Performance and SEO work',
-      '[What else you built, for example the service or pricing pages]',
-    ],
   },
 ];
 
