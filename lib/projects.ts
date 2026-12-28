@@ -6,12 +6,21 @@ export type CaseStudy = {
   kind: string;
   client: string;
   summary: string;
-  liveUrl: string;
-  image: { src: string; alt: string };
+  liveUrl?: string;
+  image?: { src: string; alt: string };
   stack: string[];
 };
 
 export const caseStudies: CaseStudy[] = [
+  {
+    slug: 'gundri',
+    name: 'Gundri',
+    kind: 'Booking platform',
+    client: 'Hotel booking platform',
+    summary:
+      'A full-stack booking platform with Stripe and Khalti payments, an admin dashboard and a search-friendly production setup.',
+    stack: ['Next.js', 'Node.js', 'MongoDB', 'Stripe', 'Khalti'],
+  },
   {
     slug: 'topup-ghar',
     name: 'TopUp Ghar',

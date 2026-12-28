@@ -34,11 +34,11 @@ export default function CommandPalette() {
       { label: 'Experience', hint: 'Section', run: go('experience') },
       { label: 'Skills', hint: 'Section', run: go('skills') },
       { label: 'Contact', hint: 'Section', run: go('contact') },
-      ...caseStudies.map((study) => ({
-        label: `Open ${study.name}`,
-        hint: 'Live site',
-        run: () => window.open(study.liveUrl, '_blank', 'noopener'),
-      })),
+      ...caseStudies.flatMap((study) =>
+        study.liveUrl
+          ? [{ label: `Open ${study.name}`, hint: 'Live site', run: () => window.open(study.liveUrl, '_blank', 'noopener') }]
+          : []
+      ),
       {
         label: 'Copy email address',
         hint: siteConfig.email,

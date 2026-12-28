@@ -11,7 +11,7 @@ export default function Work() {
         Selected work
       </h2>
       <p className="mt-3 text-muted-foreground leading-relaxed">
-        A few client projects I built end to end. Each card opens the live site.
+        A few client projects I built end to end.
       </p>
 
       <ol className="group/list mt-10 space-y-4">
@@ -20,7 +20,8 @@ export default function Work() {
             key={study.slug}
             className="group/row relative grid gap-5 rounded-2xl p-4 -mx-4 sm:grid-cols-8 sm:gap-6 transition-[opacity,background-color] duration-200 hover:bg-muted/60 lg:group-hover/list:opacity-55 lg:hover:opacity-100! motion-reduce:transition-none"
           >
-            <div className="sm:col-span-3 sm:order-1 order-2 overflow-hidden rounded-lg border border-border">
+            {study.image ? (
+              <div className="sm:col-span-3 sm:order-1 order-2 overflow-hidden rounded-lg border border-border">
               <Image
                 src={study.image.src}
                 alt=""
@@ -30,17 +31,29 @@ export default function Work() {
                 className="h-auto w-full transition-transform duration-500 ease-out group-hover/row:scale-[1.06] motion-reduce:transition-none motion-reduce:group-hover/row:scale-100"
               />
             </div>
+            ) : (
+              <div
+                className="sm:col-span-3 sm:order-1 order-2 flex aspect-[16/9] items-center justify-center rounded-lg border border-border bg-muted font-display text-2xl text-muted-foreground"
+                aria-hidden
+              >
+                {study.name}
+              </div>
+            )}
             <div className="sm:col-span-5 sm:order-2 order-1">
               <h3 className="text-xl leading-snug">
-                <Link
-                  href={study.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-baseline gap-1 after:absolute after:inset-0 after:rounded-2xl after:content-['']"
-                >
-                  {study.name}
-                  <ArrowUpRight className="h-4 w-4 shrink-0 translate-y-0.5 transition-transform duration-200 group-hover/row:-translate-y-0 group-hover/row:translate-x-1 motion-reduce:transition-none" aria-hidden />
-                </Link>
+                {study.liveUrl ? (
+                  <Link
+                    href={study.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-baseline gap-1 after:absolute after:inset-0 after:rounded-2xl after:content-['']"
+                  >
+                    {study.name}
+                    <ArrowUpRight className="h-4 w-4 shrink-0 translate-y-0.5 transition-transform duration-200 group-hover/row:-translate-y-0 group-hover/row:translate-x-1 motion-reduce:transition-none" aria-hidden />
+                  </Link>
+                ) : (
+                  study.name
+                )}
               </h3>
               <p className="mt-1 text-sm text-muted-foreground">{study.client}</p>
               <p className="mt-3 leading-relaxed">{study.summary}</p>
