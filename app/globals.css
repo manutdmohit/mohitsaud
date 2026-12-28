@@ -27,50 +27,53 @@
 }
 
 :root {
-  --background: 210 25% 98%;
-  --foreground: 215 28% 14%;
+  /* Glacier ground, ink text, river-blue links, marigold for one highlight */
+  --background: 100 14% 96%;
+  --foreground: 206 37% 12%;
   --card: 0 0% 100%;
-  --card-foreground: 215 28% 14%;
+  --card-foreground: 206 37% 12%;
   --popover: 0 0% 100%;
-  --popover-foreground: 215 28% 14%;
-  --primary: 192 48% 32%;
+  --popover-foreground: 206 37% 12%;
+  --primary: 209 67% 35%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 210 18% 94%;
-  --secondary-foreground: 215 28% 14%;
-  --muted: 210 18% 94%;
-  --muted-foreground: 215 14% 42%;
-  --accent: 192 30% 92%;
-  --accent-foreground: 192 48% 22%;
-  --destructive: 0 72% 51%;
+  --secondary: 135 10% 92%;
+  --secondary-foreground: 206 37% 12%;
+  --muted: 135 10% 92%;
+  --muted-foreground: 205 14% 34%;
+  --accent: 135 10% 92%;
+  --accent-foreground: 206 37% 12%;
+  --destructive: 0 72% 45%;
   --destructive-foreground: 0 0% 100%;
-  --border: 214 16% 88%;
-  --input: 214 16% 88%;
-  --ring: 192 48% 32%;
-  --radius: 0.375rem;
-  --navbar: 0 0% 100%;
+  --border: 137 9% 85%;
+  --input: 137 9% 85%;
+  --ring: 209 67% 35%;
+  --marigold: 41 80% 57%;
+  --radius: 0.75rem;
+  --navbar: 100 14% 96%;
 }
 
 .dark {
-  --background: 215 24% 9%;
-  --foreground: 210 20% 96%;
-  --card: 215 22% 12%;
-  --card-foreground: 210 20% 96%;
-  --popover: 215 22% 12%;
-  --popover-foreground: 210 20% 96%;
-  --primary: 192 42% 48%;
-  --primary-foreground: 215 28% 10%;
-  --secondary: 215 18% 16%;
-  --secondary-foreground: 210 20% 96%;
-  --muted: 215 18% 16%;
-  --muted-foreground: 215 12% 62%;
-  --accent: 192 24% 16%;
-  --accent-foreground: 192 35% 72%;
-  --destructive: 0 62% 45%;
+  --background: 207 27% 8%;
+  --foreground: 195 21% 93%;
+  --card: 208 26% 11%;
+  --card-foreground: 195 21% 93%;
+  --popover: 208 26% 11%;
+  --popover-foreground: 195 21% 93%;
+  --primary: 210 68% 72%;
+  --primary-foreground: 207 27% 8%;
+  --secondary: 208 25% 14%;
+  --secondary-foreground: 195 21% 93%;
+  --muted: 208 25% 14%;
+  --muted-foreground: 203 13% 68%;
+  --accent: 208 25% 14%;
+  --accent-foreground: 195 21% 93%;
+  --destructive: 0 62% 50%;
   --destructive-foreground: 0 0% 100%;
-  --border: 215 16% 20%;
-  --input: 215 16% 20%;
-  --ring: 192 42% 48%;
-  --navbar: 215 22% 13%;
+  --border: 209 22% 19%;
+  --input: 209 22% 19%;
+  --ring: 210 68% 72%;
+  --marigold: 41 80% 57%;
+  --navbar: 207 27% 8%;
 }
 
 * {
@@ -100,19 +103,20 @@ body {
 }
 
 .font-display {
-  font-family: var(--font-display), ui-serif, Georgia, serif;
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
 }
 
 h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-display), ui-serif, Georgia, serif;
-  letter-spacing: -0.02em;
+  font-family: var(--font-display), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: -0.025em;
+  font-weight: 650;
 }
 
 ::selection {
-  background-color: hsl(var(--primary) / 0.15);
+  background-color: hsl(var(--marigold) / 0.45);
   color: hsl(var(--foreground));
 }
 
@@ -245,4 +249,79 @@ h4 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Redesign helpers */
+.wrap {
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .wrap {
+    padding-inline: 2rem;
+  }
+}
+
+.measure {
+  max-width: 62ch;
+}
+
+.band {
+  padding-block: 5rem;
+  border-top: 1px solid hsl(var(--border));
+}
+
+@media (min-width: 768px) {
+  .band {
+    padding-block: 7.5rem;
+  }
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* A filled-in-later placeholder: easy to spot, easy to replace */
+.todo {
+  border-bottom: 2px dashed hsl(var(--marigold));
+  background: hsl(var(--marigold) / 0.14);
+  padding-inline: 0.2em;
+}
+
+.shot {
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.875rem;
+  overflow: hidden;
+  background: hsl(var(--card));
+}
+
+.shot-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  height: 28px;
+  padding-inline: 12px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.shot-bar span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: hsl(var(--border));
+}
+
+.text-link {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.text-link:hover {
+  text-decoration-thickness: 2px;
 }

@@ -10,7 +10,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-border">
-      <div className="max-w-5xl mx-auto container-padding py-10">
+      <div className="wrap py-10">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-8">
           <div>
             <p className="font-display text-lg">{siteConfig.name}</p>

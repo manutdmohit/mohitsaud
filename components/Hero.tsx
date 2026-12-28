@@ -1,127 +1,119 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Github, Linkedin, Mail } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import { siteConfig } from '@/lib/site-data';
-import { staggerContainer, staggerItem } from '@/lib/motion';
+import { easeOut } from '@/lib/motion';
 
-const highlights = [
-  '5+ years experience',
-  'Node.js · Next.js · MongoDB',
-  'REST APIs & payments',
-];
+const HOME_ZONE = 'Asia/Kathmandu';
 
-export default function Hero() {
-  const prefersReducedMotion = useReducedMotion();
-  const sectionClass =
-    'section-padding pt-24 sm:pt-28 md:pt-36 pb-24 sm:pb-20 border-b border-border';
+function formatTime(date: Date, timeZone?: string) {
+  return new Intl.DateTimeFormat('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone,
+  }).format(date);
+}
 
-  if (prefersReducedMotion) {
-    return (
-      <section id="home" className={sectionClass}>
-        <HeroContent />
-      </section>
-    );
-  }
+// Nepal runs on UTC+5:45, so the "how far apart are we" line is useful
+// to a remote team and a little unusual.
+function LocalTime() {
+  const [now, setNow] = useState<Date | null>(null);
+  const [sameZone, setSameZone] = useState(false);
+
+  useEffect(() => {
+    setNow(new Date());
+    setSameZone(Intl.DateTimeFormat().resolvedOptions().timeZone === HOME_ZONE);
+    const timer = window.setInterval(() => setNow(new Date()), 30_000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   return (
-    <section id="home" className={sectionClass}>
-      <motion.div
-        className="max-w-5xl mx-auto container-padding"
-        variants={staggerContainer}
-        initial="hidden"
-        animate="visible"
-      >
-        <HeroContent motionEnabled />
-      </motion.div>
-    </section>
+    <p className="font-display text-2xl sm:text-3xl leading-snug tracking-tight max-w-3xl" aria-live="off">
+      {now ? (
+        <>
+          It&apos;s{' '}
+          <span className="tabular-nums underline decoration-[hsl(var(--marigold))] decoration-4 underline-offset-[0.18em]">
+            {formatTime(now, HOME_ZONE)}
+          </span>{' '}
+          in Tikapur, Nepal, where clocks run at UTC+5:45.{' '}
+          <span className="text-muted-foreground">
+            {sameZone ? 'Same time as you.' : `It's ${formatTime(now)} where you are.`}
+          </span>
+        </>
+      ) : (
+        <>I work from Tikapur, Nepal, where clocks run at UTC+5:45.</>
+      )}
+    </p>
   );
 }
 
-function HeroContent({ motionEnabled = false }: { motionEnabled?: boolean }) {
-  const Wrapper = motionEnabled ? motion.div : 'div';
-  const itemProps = motionEnabled ? { variants: staggerItem } : {};
+export default function Hero() {
+  const reduceMotion = useReducedMotion();
+  const item = (delay: number) =>
+    reduceMotion
+      ? {}
+      : {
+          initial: { opacity: 0, y: 24 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.7, delay, ease: easeOut },
+        };
 
-  const inner = (
-    <>
-      <Wrapper {...itemProps} className="flex items-center gap-2 mb-6 sm:mb-8">
-        <span className="status-dot h-2 w-2 rounded-full bg-primary shrink-0" aria-hidden />
-        <span className="text-sm text-muted-foreground">Open to remote roles and freelance work</span>
-      </Wrapper>
+  return (
+    <section id="home" className="pt-32 sm:pt-40 pb-20 sm:pb-28">
+      <div className="wrap">
+        <motion.p {...item(0)} className="inline-flex items-center gap-2.5 text-base font-medium">
+          <span className="h-3 w-3 rounded-sm bg-[hsl(var(--marigold))]" aria-hidden />
+          Open to remote Next.js and MERN stack roles
+        </motion.p>
 
-      <Wrapper {...itemProps}>
-        <h1 className="font-display text-[2rem] leading-tight sm:text-5xl md:text-6xl lg:text-7xl tracking-tight max-w-4xl">
-          {siteConfig.name}
-        </h1>
-        <p className="mt-2 sm:mt-3 text-lg sm:text-xl md:text-2xl text-primary font-medium">
-          {siteConfig.role}
-        </p>
-      </Wrapper>
+        <motion.h1
+          {...item(0.08)}
+          className="mt-6 font-display font-bold text-[clamp(3.5rem,11vw,9rem)] leading-[0.9] tracking-[-0.05em]"
+        >
+          Mohit Saud
+        </motion.h1>
 
-      <Wrapper {...itemProps}>
-        <p className="mt-6 sm:mt-8 text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl text-balance">
-          {siteConfig.summary}
-        </p>
-      </Wrapper>
+        <motion.p
+          {...item(0.16)}
+          className="mt-8 measure text-xl sm:text-2xl leading-relaxed text-muted-foreground"
+        >
+          I build web apps with Next.js, React and Node.js. Since 2023 I&apos;ve worked remotely
+          for clients in Australia and Nepal on booking and payment flows, admin dashboards,
+          REST APIs and fast websites.
+        </motion.p>
 
-      <Wrapper {...itemProps} className="mt-8 sm:mt-10 flex flex-col gap-3 sm:flex-row">
-        <Button size="lg" className="w-full sm:w-auto h-11 shadow-sm" asChild>
-          <Link href="#projects">
-            View projects
-            <ArrowUpRight className="ml-1 h-4 w-4" />
+        <motion.div {...item(0.24)} className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <Link
+            href="/#work"
+            className="inline-flex min-h-12 items-center rounded-full bg-primary px-6 font-medium text-primary-foreground hover:opacity-90 transition-opacity"
+          >
+            See my work
           </Link>
-        </Button>
-        <Button size="lg" variant="outline" className="w-full sm:w-auto h-11" asChild>
-          <Link href="#contact">Get in touch</Link>
-        </Button>
-      </Wrapper>
+          <Link
+            href={`mailto:${siteConfig.email}`}
+            className="inline-flex min-h-12 items-center rounded-full border border-foreground/25 px-6 font-medium hover:border-foreground transition-colors"
+          >
+            Email me
+          </Link>
+          <span className="flex flex-wrap gap-x-5 gap-y-2 text-base">
+            <Link href={siteConfig.github} target="_blank" rel="noopener noreferrer" className="text-link">
+              GitHub
+            </Link>
+            <Link href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer" className="text-link">
+              LinkedIn
+            </Link>
+            <Link href={siteConfig.resume} download className="text-link">
+              Download CV
+            </Link>
+          </span>
+        </motion.div>
 
-      <Wrapper
-        {...itemProps}
-        className="mt-8 sm:mt-12 flex flex-wrap gap-x-5 gap-y-3 text-sm text-muted-foreground"
-      >
-        <Link
-          href={siteConfig.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 min-h-10 hover:text-foreground transition-colors"
-        >
-          <Github className="h-4 w-4" />
-          GitHub
-        </Link>
-        <Link
-          href={siteConfig.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 min-h-10 hover:text-foreground transition-colors"
-        >
-          <Linkedin className="h-4 w-4" />
-          LinkedIn
-        </Link>
-        <Link
-          href={`mailto:${siteConfig.email}`}
-          className="inline-flex items-center gap-1.5 min-h-10 hover:text-foreground transition-colors"
-        >
-          <Mail className="h-4 w-4" />
-          Email
-        </Link>
-      </Wrapper>
-
-      <Wrapper {...itemProps}>
-        <ul className="mt-10 sm:mt-16 pt-6 sm:pt-8 border-t border-border flex flex-col gap-3 sm:grid sm:grid-cols-3 sm:gap-6">
-          {highlights.map((item) => (
-            <li key={item} className="text-sm text-muted-foreground">
-              {item}
-            </li>
-          ))}
-        </ul>
-      </Wrapper>
-    </>
+        <motion.div {...item(0.4)} className="mt-16 sm:mt-24 pt-8 border-t border-border">
+          <LocalTime />
+        </motion.div>
+      </div>
+    </section>
   );
-
-  if (motionEnabled) return inner;
-
-  return <div className="max-w-5xl mx-auto container-padding">{inner}</div>;
 }

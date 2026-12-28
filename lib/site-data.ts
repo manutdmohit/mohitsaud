@@ -33,9 +33,8 @@ export const siteConfig = {
 };
 
 export const navItems = [
-  { name: 'About', href: '#about' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Contact', href: '#contact' },
+  { name: 'Work', href: '/#work' },
+  { name: 'Experience', href: '/#experience' },
+  { name: 'Skills', href: '/#skills' },
+  { name: 'Contact', href: '/#contact' },
 ] as const;

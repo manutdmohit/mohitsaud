@@ -1,26 +1,23 @@
 import type { Metadata } from 'next';
-import { IBM_Plex_Sans, Libre_Baskerville } from 'next/font/google';
+import { Bricolage_Grotesque, Instrument_Sans } from 'next/font/google';
 import './globals.css';
 
 import { Toaster } from '@/components/ui/sonner';
 import Navbar from '@/components/Navbar';
 import { ThemeProvider } from '@/components/theme-provider';
 import Footer from '@/components/Footer';
-import { PageLoader } from '@/components/page-loader';
 import { StructuredData } from '@/components/structured-data';
 import { siteMetadata } from '@/lib/metadata';
 
-const bodyFont = IBM_Plex_Sans({
+const bodyFont = Instrument_Sans({
   variable: '--font-body',
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
   display: 'swap',
 });
 
-const displayFont = Libre_Baskerville({
+const displayFont = Bricolage_Grotesque({
   variable: '--font-display',
   subsets: ['latin'],
-  weight: ['400', '700'],
   display: 'swap',
 });
 
@@ -34,7 +31,6 @@ export default function RootLayout({
       <body className={`${bodyFont.variable} ${displayFont.variable} antialiased`}>
         <StructuredData />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <PageLoader />
           <Navbar />
           <main className="relative z-0">{children}</main>
           <Footer />

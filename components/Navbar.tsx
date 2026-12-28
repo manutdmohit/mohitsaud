@@ -27,7 +27,7 @@ export default function Navbar() {
     const handleScroll = () => {
       setScrolled(window.scrollY > 8);
 
-      const sections = ['home', ...navItems.map((item) => item.href.slice(1))];
+      const sections = ['home', ...navItems.map((item) => item.href.split('#')[1])];
       const current = sections.find((id) => {
         const el = document.getElementById(id);
         if (!el) return false;
@@ -92,14 +92,11 @@ export default function Navbar() {
               onClick={(event) => event.stopPropagation()}
             >
               <div className="flex-1 overflow-y-auto overscroll-contain">
-                <div className="max-w-5xl mx-auto container-padding py-4">
-                  <p className="px-3 pb-3 text-xs font-medium uppercase tracking-wider text-muted-foreground">
-                    Navigate
-                  </p>
+                <div className="wrap py-4">
                   <ul className="space-y-1">
                     <li>
                       <Link
-                        href="#home"
+                        href="/#home"
                         onClick={() => handleNavClick('home')}
                         className={cn(
                           'flex min-h-12 items-center rounded-lg px-3 text-base transition-colors',
@@ -112,7 +109,7 @@ export default function Navbar() {
                       </Link>
                     </li>
                     {navItems.map((item) => {
-                      const id = item.href.slice(1);
+                      const id = item.href.split('#')[1];
                       return (
                         <li key={item.name}>
                           <Link
@@ -135,7 +132,7 @@ export default function Navbar() {
               </div>
 
               <div className="shrink-0 border-t border-border bg-muted/30">
-                <div className="max-w-5xl mx-auto container-padding py-4 space-y-3">
+                <div className="wrap py-4 space-y-3">
                   <Link
                     href={siteConfig.resume}
                     download
@@ -181,20 +178,19 @@ export default function Navbar() {
           scrolled && 'site-navbar-scrolled'
         )}
       >
-        <div className="max-w-5xl mx-auto container-padding overflow-visible">
+        <div className="wrap overflow-visible">
           <div className="flex h-16 items-center justify-between gap-4 overflow-visible">
             <Link
-              href="#home"
+              href="/#home"
               onClick={() => handleNavClick('home')}
               className="font-display text-lg tracking-tight shrink-0 hover:text-primary transition-colors"
             >
-              {siteConfig.name.split(' ')[0]}
-              <span className="text-muted-foreground">.</span>
+              {siteConfig.name}
             </Link>
 
             <nav className="hidden md:flex items-center gap-8" aria-label="Main">
               {navItems.map((item) => {
-                const id = item.href.slice(1);
+                const id = item.href.split('#')[1];
                 return (
                   <Link
                     key={item.name}
