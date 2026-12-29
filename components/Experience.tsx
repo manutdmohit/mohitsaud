@@ -19,11 +19,8 @@ const jobs = [
   },
 ];
 
-const training = [
+const education = [
   'Bachelor of Engineering in Electronics and Communication, Tribhuvan University (2013 to 2017)',
-  'Node.js API Masterclass',
-  'MERN Stack Projects',
-  'Next.js From Scratch (2024)',
 ];
 
 export default function Experience() {
@@ -48,9 +45,9 @@ export default function Experience() {
         ))}
       </ol>
       <div className="mt-10 grid gap-2 sm:grid-cols-8 sm:gap-6">
-        <h3 className="sm:col-span-2 text-lg">Training</h3>
+        <h3 className="sm:col-span-2 text-lg">Education</h3>
         <ul className="sm:col-span-6 space-y-2 text-muted-foreground leading-relaxed">
-          {training.map((line) => (
+          {education.map((line) => (
             <li key={line}>{line}</li>
           ))}
         </ul>
